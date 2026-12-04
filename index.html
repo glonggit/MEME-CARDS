@@ -154,7 +154,7 @@ footer p{margin:6px 0;font-size:14px;max-width:46em;color:#b9c2b6}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a href="#top" aria-label="MEME CARDS home"><img class="logo" src="img/logo.png" alt="MEME CARDS"></a>
+    <a href="#top" aria-label="MEME CARDS home"><img class="logo" src="./logo.png" alt="MEME CARDS"></a>
     <ul>
       <li><a class="l" href="#gallery">Shop cards</a></li>
       <li><a class="l" href="#showcase">Shopper showcase</a></li>
@@ -175,10 +175,10 @@ footer p{margin:6px 0;font-size:14px;max-width:46em;color:#b9c2b6}
       </div>
     </div>
     <div class="fan" aria-hidden="true">
-      <div class="c c1"><img src="img/charizard.webp" alt=""></div>
-      <div class="c c2"><img src="img/galaxy-pikachu.webp" alt=""></div>
+      <div class="c c1"><img src="./charizard.webp" alt=""></div>
+      <div class="c c2"><img src="./galaxy-pikachu.webp" alt=""></div>
       <div class="welcome">
-        <img src="img/alien-catfish.webp" alt="">
+        <img src="./alien-catfish.webp" alt="">
         <div class="say">Welcome!</div>
       </div>
     </div>
@@ -392,7 +392,7 @@ footer p{margin:6px 0;font-size:14px;max-width:46em;color:#b9c2b6}
 <footer class="band">
   <div class="wrap">
     <div>
-      <img src="img/logo.png" alt="MEME CARDS">
+      <img src="./logo.png" alt="MEME CARDS">
       <p>Custom and one-of-a-kind fan-made cards. MEME CARDS is an independent fan art shop and is not affiliated with, sponsored or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company.</p>
     </div>
     <a class="btn" href="#custom">Make a card</a>
@@ -404,24 +404,24 @@ footer p{margin:6px 0;font-size:14px;max-width:46em;color:#b9c2b6}
 /* ===== Edit these to update the shop ===== */
 const CONTACT = ""; // e.g. an email address or phone number customers send requests to
 const CARDS = [
-  {id:"galaxy-pikachu", name:"Galaxy Pikachu VSTAR", type:"Lightning", img:"img/galaxy-pikachu.webp", hp:"95,000", rarity:"VSTAR", move:"Cosmic Nova — 950,000", price:null, desc:"A pikachu made of stars, riding a shooting star through a purple galaxy."},
-  {id:"charizard", name:"Charizard VSTAR", type:"Fire", img:"img/charizard.webp", hp:"950", rarity:"VSTAR", move:"Super Fire Nova — 900,000", price:null, desc:"Full-art flames with two blazing attacks, including the coin-flip Flame Beam."},
-  {id:"mewtwo", name:"Mewtwo VSTAR", type:"Psychic", img:"img/mewtwo.webp", hp:"800", rarity:"VSTAR Gold", move:"Hyper Beam — 690×", price:null, desc:"Gold-frame Mewtwo with a giant glowing name splash across the art."},
-  {id:"pikachu-ex", name:"Pikachu ex", type:"Lightning", img:"img/pikachu-ex.webp", hp:"330", rarity:"ex", move:"Futuristic Lightning Shock — 100×", price:null, desc:"Neon pink and gold, with Futuristic Lightning Shock and Tail Wipp."},
-  {id:"hungry-lord-pikachu", name:"Hungry Lord Pikachu VSTAR", type:"Lightning", img:"img/hungry-lord-pikachu.webp", hp:"98,247", rarity:"VSTAR", move:"Lord Pikachu — 9,999,999,999", price:null, desc:"A rainbow lightning storm with the biggest attack in the shop. Illus. Curren Long."},
-  {id:"breloom", name:"Breloom", type:"Grass", img:"img/breloom.webp", hp:"110", rarity:"Stage 1 Gold", move:"Head Bump — 90", price:null, desc:"Gold-frame Breloom in a misty forest, with Head Bump and Wipp."},
-  {id:"gholdengo", name:"Gholdengo VSTAR", type:"Metal", img:"img/gholdengo.webp", hp:"550", rarity:"VSTAR Gold", move:"Shooting Coins — 550", price:null, desc:"Solid-gold everything, with the Power Coin ability and Shooting Coins."},
-  {id:"mega-psyduck", name:"Mega Psyduck ex", type:"Water", img:"img/mega-psyduck.webp", hp:"330", rarity:"Mega ex", move:"Mega Water Ram — 550", price:null, desc:"A very confused Psyduck floating through a psychedelic jungle swirl."},
-  {id:"eevee", name:"Eevee VSTAR", type:"Colorless", img:"img/eevee.webp", hp:"780", rarity:"VSTAR Gold", move:"Reckless Charge — 7,000", price:null, desc:"Eevee and friends in a bright flower forest, with Reckless Charge and Tail Whip."},
-  {id:"garchomp", name:"Garchomp VSTAR", type:"Dragon", img:"img/garchomp.webp", hp:"980", rarity:"VSTAR Gold", move:"Shark Bolt Beam — 600,000×", price:null, desc:"Hot-pink Garchomp firing a giant beam. Coin flip for 5× damage."},
-  {id:"mega-rayquaza", name:"Mega Rayquaza VSTAR", type:"Dragon", img:"img/mega-rayquaza.webp", hp:"550", rarity:"VSTAR Gold", move:"Chaos Strike — 700×", price:null, desc:"Mega Rayquaza clashing with a jet over a neon city."},
-  {id:"mega-dragonite", name:"M Dragonite EX", type:"Colorless", img:"img/mega-dragonite.webp", hp:"230", rarity:"Mega EX Full Art", move:"Draco Meteor — 250", price:null, desc:"Full-art Mega Dragonite with bold Japanese name lettering. Illus. @iron_renders."},
-  {id:"marshadow", name:"Marshadow VSTAR", type:"Darkness", img:"img/marshadow.webp", hp:"500", rarity:"VSTAR", move:"Shadow Zone — 400×", price:null, desc:"Marshadow leaping out of a shadowy forest, with the Shadow Zone VSTAR Power."},
-  {id:"ditto", name:"Ditto VSTAR", type:"Psychic", img:"img/ditto.webp", hp:"650", rarity:"VSTAR", move:"Ditto Attack — 490", price:null, desc:"A pond full of Dittos pretending to be everyone else. Confuses your opponent."}
+  {id:"galaxy-pikachu", name:"Galaxy Pikachu VSTAR", type:"Lightning", img:"./galaxy-pikachu.webp", hp:"95,000", rarity:"VSTAR", move:"Cosmic Nova — 950,000", price:null, desc:"A pikachu made of stars, riding a shooting star through a purple galaxy."},
+  {id:"charizard", name:"Charizard VSTAR", type:"Fire", img:"./charizard.webp", hp:"950", rarity:"VSTAR", move:"Super Fire Nova — 900,000", price:null, desc:"Full-art flames with two blazing attacks, including the coin-flip Flame Beam."},
+  {id:"mewtwo", name:"Mewtwo VSTAR", type:"Psychic", img:"./mewtwo.webp", hp:"800", rarity:"VSTAR Gold", move:"Hyper Beam — 690×", price:null, desc:"Gold-frame Mewtwo with a giant glowing name splash across the art."},
+  {id:"pikachu-ex", name:"Pikachu ex", type:"Lightning", img:"./pikachu-ex.webp", hp:"330", rarity:"ex", move:"Futuristic Lightning Shock — 100×", price:null, desc:"Neon pink and gold, with Futuristic Lightning Shock and Tail Wipp."},
+  {id:"hungry-lord-pikachu", name:"Hungry Lord Pikachu VSTAR", type:"Lightning", img:"./hungry-lord-pikachu.webp", hp:"98,247", rarity:"VSTAR", move:"Lord Pikachu — 9,999,999,999", price:null, desc:"A rainbow lightning storm with the biggest attack in the shop. Illus. Curren Long."},
+  {id:"breloom", name:"Breloom", type:"Grass", img:"./breloom.webp", hp:"110", rarity:"Stage 1 Gold", move:"Head Bump — 90", price:null, desc:"Gold-frame Breloom in a misty forest, with Head Bump and Wipp."},
+  {id:"gholdengo", name:"Gholdengo VSTAR", type:"Metal", img:"./gholdengo.webp", hp:"550", rarity:"VSTAR Gold", move:"Shooting Coins — 550", price:null, desc:"Solid-gold everything, with the Power Coin ability and Shooting Coins."},
+  {id:"mega-psyduck", name:"Mega Psyduck ex", type:"Water", img:"./mega-psyduck.webp", hp:"330", rarity:"Mega ex", move:"Mega Water Ram — 550", price:null, desc:"A very confused Psyduck floating through a psychedelic jungle swirl."},
+  {id:"eevee", name:"Eevee VSTAR", type:"Colorless", img:"./eevee.webp", hp:"780", rarity:"VSTAR Gold", move:"Reckless Charge — 7,000", price:null, desc:"Eevee and friends in a bright flower forest, with Reckless Charge and Tail Whip."},
+  {id:"garchomp", name:"Garchomp VSTAR", type:"Dragon", img:"./garchomp.webp", hp:"980", rarity:"VSTAR Gold", move:"Shark Bolt Beam — 600,000×", price:null, desc:"Hot-pink Garchomp firing a giant beam. Coin flip for 5× damage."},
+  {id:"mega-rayquaza", name:"Mega Rayquaza VSTAR", type:"Dragon", img:"./mega-rayquaza.webp", hp:"550", rarity:"VSTAR Gold", move:"Chaos Strike — 700×", price:null, desc:"Mega Rayquaza clashing with a jet over a neon city."},
+  {id:"mega-dragonite", name:"M Dragonite EX", type:"Colorless", img:"./mega-dragonite.webp", hp:"230", rarity:"Mega EX Full Art", move:"Draco Meteor — 250", price:null, desc:"Full-art Mega Dragonite with bold Japanese name lettering. Illus. @iron_renders."},
+  {id:"marshadow", name:"Marshadow VSTAR", type:"Darkness", img:"./marshadow.webp", hp:"500", rarity:"VSTAR", move:"Shadow Zone — 400×", price:null, desc:"Marshadow leaping out of a shadowy forest, with the Shadow Zone VSTAR Power."},
+  {id:"ditto", name:"Ditto VSTAR", type:"Psychic", img:"./ditto.webp", hp:"650", rarity:"VSTAR", move:"Ditto Attack — 490", price:null, desc:"A pond full of Dittos pretending to be everyone else. Confuses your opponent."}
 ];
 /* Finished custom cards made for shoppers (only add ones whose owners said yes) */
 const CUSTOMER_CARDS = [
-  // {name:"Card name", by:"First name or handle", type:"Fire", img:"img/customers/file.webp", note:"Optional short note"}
+  // {name:"Card name", by:"First name or handle", type:"Fire", img:"./customers/file.webp", note:"Optional short note"}
 ];
 /* ========================================= */
 
