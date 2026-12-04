@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEME CARDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, goofy, proud of the craft — a kid-friendly card shop with pixel-meme swagger.
+   IDEA: a trading-card binder and booster pack — the site behaves like flipping through a binder.
+   PICTURE: the Alien Cat Fish VSTAR card with a Welcome sticker, fanned in front of two real MEME CARDS.
+   COLOUR and TYPE: logo green #3cb54a, logo yellow #f4ee30, hard black outlines; Silkscreen pixel titles + Nunito body.
+   LAYOUT: nav, hero fan, gallery binder grid with filters + lightbox, one-column order form, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1410);--ink:light-dark(#111511,#f2f5ef);--soft:light-dark(#4a524a,#b9c2b6);
+--g:#3cb54a;--gd:light-dark(#23862f,#5fd46b);--y:#f4ee30;--line:light-dark(#111,#000);
+--panel:light-dark(#f4f9f1,#18201a);--field:light-dark(#fff,#0f1410);--bd:light-dark(#cfd8cb,#334034)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Silkscreen,monospace;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,5vw,48px)}
+h3{font-size:20px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.px{border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;font:700 16px Silkscreen,monospace;color:#111;background:var(--y);border:3px solid #111;box-shadow:4px 4px 0 #111;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.btn.g{background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .logo{height:52px;width:auto;background:#fff;border-radius:6px;padding:2px 6px}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:700 15px Silkscreen,monospace;color:var(--ink);text-decoration:none}
+nav a.l:hover{color:var(--gd)}
+
+/* hero */
+.hero{background:var(--g);color:#fff;border-bottom:3px solid #111;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.07) 2px,transparent 2px);background-size:28px 28px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);color:#fff;text-shadow:4px 4px 0 #111}
+.hero h1 span{display:block;color:var(--y)}
+.hero p{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:30em;margin:20px 0 28px;font-weight:700;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .cta .ghost{color:#fff;border-color:#111;box-shadow:4px 4px 0 #111;background:rgba(0,0,0,.18)}
+.fan{position:relative;height:clamp(360px,42vw,520px)}
+.fan .c{position:absolute;top:50%;left:50%;width:clamp(170px,22vw,280px);aspect-ratio:745/1040;border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.45)}
+.fan .c img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.fan .c1{transform:translate(-100%,-52%) rotate(-14deg)}
+.fan .c2{transform:translate(0%,-52%) rotate(14deg)}
+.welcome{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-2deg);width:clamp(210px,26vw,320px);animation:bob 3.4s ease-in-out infinite}
+.welcome img{width:100%;aspect-ratio:745/1040;object-fit:cover;border-radius:14px;box-shadow:10px 10px 0 #111}
+.welcome .say{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%) rotate(-4deg);font:700 clamp(22px,2.8vw,34px) Silkscreen,monospace;color:#111;background:var(--y);border:4px solid #111;box-shadow:5px 5px 0 #111;padding:4px 16px;white-space:nowrap}
+@keyframes bob{50%{transform:translate(-50%,-53%) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.welcome{animation:none}html{scroll-behavior:auto}}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{background:var(--panel);padding:22px}
+.step .n{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--y);color:#111;border:3px solid #111;font:700 20px Silkscreen,monospace;margin-bottom:12px}
+.step p{margin:8px 0 0;color:var(--soft)}
+
+/* gallery */
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.ghead p{margin:10px 0 0;color:var(--soft);max-width:40em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;font:700 14px Silkscreen,monospace;background:var(--bg);color:var(--ink);border:3px solid var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px;margin-top:30px}
+.card{background:var(--panel);border:3px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px}
+.card button.pic{padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
+.card img{width:100%;aspect-ratio:745/1040;object-fit:cover;border-radius:11px;transition:transform .2s}
+.card button.pic:hover img{transform:scale(1.03) rotate(-1deg)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-size:17px}
+.tag{font:700 12px Nunito,sans-serif;padding:2px 8px;border:2px solid var(--ink);white-space:nowrap}
+.card .price{font:700 18px Silkscreen,monospace;white-space:nowrap}
+.card .price.tbd{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.card .btn{min-height:44px;font-size:14px;padding:8px 12px}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+.by{font-size:14px;color:var(--soft);font-weight:700}
+.sempty{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:24px;background:var(--panel);border:3px dashed var(--ink)}
+.sempty .slot{width:120px;aspect-ratio:745/1040;border:3px dashed var(--soft);border-radius:12px;display:grid;place-items:center;font:700 28px Silkscreen,monospace;color:var(--soft)}
+.sempty p{margin:6px 0 0;color:var(--soft)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:700}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:var(--g)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+
+/* lightbox */
+dialog{border:4px solid #111;box-shadow:10px 10px 0 #111;padding:0;max-width:min(860px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,10,.72)}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:22px}
+.lb img{width:100%;border-radius:14px}
+.lb h3{font-size:26px;margin-bottom:10px}
+.lb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 20px}
+.lb dt{font-weight:800}.lb dd{margin:0}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;font:700 20px Silkscreen,monospace;background:var(--y);color:#111;border:3px solid #111;cursor:pointer}
+.copied{font-size:14px;color:var(--gd);font-weight:800;min-height:1.4em;margin-top:8px}
+
+/* form */
+.yband{background:var(--y);color:#111;border-block:3px solid #111}
+.yband p.lead{max-width:44em;margin:12px 0 0;font-weight:600}
+.flay{max-width:860px;margin-top:30px}
+form{display:flex;flex-direction:column;gap:22px}
+fieldset{border:3px solid #111;background:#fff;color:#111;padding:20px 20px 22px;margin:0;box-shadow:5px 5px 0 #111}
+:root[data-theme=dark] fieldset{background:#fffde6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) fieldset{background:#fffde6}}
+legend{font:700 17px Silkscreen,monospace;background:var(--g);color:#fff;border:3px solid #111;padding:4px 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:14px}
+label .h{font-weight:600;color:#555;font-size:13px}
+input,select,textarea{font:16px Nunito,sans-serif;min-height:46px;padding:10px 12px;border:2px solid #111;background:#fff;color:#111;border-radius:0;width:100%}
+textarea{min-height:84px;resize:vertical}
+input[type=file]{padding:8px;min-height:auto}
+.radios{display:flex;gap:16px;flex-wrap:wrap;align-items:center;min-height:46px}
+.radios label{flex-direction:row;align-items:center;gap:6px;font-weight:600}
+.radios input{width:22px;height:22px;min-height:0;accent-color:var(--g)}
+.move{border-top:2px dashed #999;margin-top:16px;padding-top:6px}
+.move:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.move h4{font:700 15px Silkscreen,monospace;margin:10px 0 0}
+.req{color:#c0241a}
+.err input,.err textarea{border-color:#c0241a;background:#fff3f1}
+.errmsg{color:#c0241a;font-weight:800;font-size:14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border:2px solid #111}
+.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* done panel */
+#done{display:none;background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:22px}
+#done.on{display:block}
+#done pre{background:#f4f9f1;border:2px solid #111;padding:14px;max-height:340px;overflow:auto;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace}
+
+footer{background:#111;color:#e9efe6;border-top:3px solid #111}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:64px;background:#fff;border-radius:8px;padding:4px 8px}
+footer p{margin:6px 0;font-size:14px;max-width:46em;color:#b9c2b6}
+
+
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.lb{grid-template-columns:minmax(0,1fr)}.lb img{max-width:300px;margin:0 auto}}
+@media(max-width:600px){nav .logo{height:40px}nav a.l{padding:0 8px;font-size:13px}.fan .c{width:42vw}.welcome{width:56vw}.fan{height:400px;margin-bottom:10px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="MEME CARDS home"><img class="logo" src="img/logo.png" alt="MEME CARDS"></a>
+    <ul>
+      <li><a class="l" href="#gallery">Shop cards</a></li>
+      <li><a class="l" href="#showcase">Shopper showcase</a></li>
+      <li><a class="l" href="#custom">Make your own</a></li>
+      <li><a class="l" href="#how">How it works</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Welcome to <span>MEME CARDS</span></h1>
+      <p>MEME CARDS makes over-the-top custom Pokémon-style cards — wild HP, ridiculous moves, full holo energy. Grab one of our designs or build your own card from scratch.</p>
+      <div class="cta">
+        <a class="btn" href="#gallery">Shop the gallery</a>
+        <a class="btn ghost" href="#custom">Build a custom card</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="c c1"><img src="img/charizard.webp" alt=""></div>
+      <div class="c c2"><img src="img/galaxy-pikachu.webp" alt=""></div>
+      <div class="welcome">
+        <img src="img/alien-catfish.webp" alt="">
+        <div class="say">Welcome!</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step px"><div class="n">1</div><h3>Pick or dream it up</h3><p>Choose a ready-made card from our gallery, or fill out the custom card form with your Pokémon, moves and art.</p></div>
+      <div class="step px"><div class="n">2</div><h3>We design it</h3><p>MEME CARDS lays out the art, energy symbols, holo effects and every silly detail you asked for.</p></div>
+      <div class="step px"><div class="n">3</div><h3>Show it off</h3><p>Your card is printed and finished — add foil or holo if you want it extra shiny.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="background:var(--panel);border-block:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <h2>The gallery</h2>
+        <p>Our own MEME CARDS designs, ready to order. Tap a card to see it up close.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by type" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="showcase">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <h2>Shopper showcase</h2>
+        <p>Custom cards we've made for our shoppers, shown with their permission. Order your own and it could be next.</p>
+      </div>
+      <a class="btn" href="#custom">Make yours</a>
+    </div>
+    <div class="grid" id="sgrid"></div>
+  </div>
+</section>
+
+<dialog id="lb" aria-labelledby="lbTitle">
+  <button class="x" id="lbClose" aria-label="Close">×</button>
+  <div class="lb">
+    <img id="lbImg" src="" alt="">
+    <div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <dl id="lbDl"></dl>
+      <button class="btn g" id="lbOrder">Copy order message</button>
+      <div class="copied" id="lbMsg" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
+
+<section class="band yband" id="custom">
+  <div class="wrap">
+    <h2>Build your custom card</h2>
+    <p class="lead">Fill in as much as you like — only the fields marked <span class="req">*</span> are required. Please credit any artwork that isn't yours.</p>
+
+    <div class="flay">
+      <form id="cf" novalidate>
+        <fieldset>
+          <legend>1. Contact info</legend>
+          <div class="row">
+            <label>Full name <span class="req">*</span><input name="fullName" autocomplete="name" required></label>
+            <label>Email <span class="req">*</span><input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <div class="row">
+            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Order date<input name="orderDate" type="date"></label>
+            <label>Instagram / social<input name="social" placeholder="@yourname"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Template / card style</legend>
+          <div class="row">
+            <label>Era<select name="era"><option value="">Choose…</option><option>Scarlet &amp; Violet</option><option>Sword &amp; Shield</option><option>Sun &amp; Moon</option><option>XY</option><option>Classic / Base</option><option>Other</option></select></label>
+            <label>Supertype<select name="supertype"><option>Pokémon</option><option>Trainer</option><option>Energy</option></select></label>
+          </div>
+          <div class="row">
+            <label>Type<select name="type" id="fType"><option value="">Choose…</option></select></label>
+            <label>Subtype<select name="subtype"><option value="">Choose…</option><option>Basic</option><option>Stage 1</option><option>Stage 2</option><option>V</option><option>VMAX</option><option>VSTAR</option><option>ex</option><option>GX</option></select></label>
+          </div>
+          <div class="row">
+            <label>Variation<select name="variation"><option value="">Choose…</option><option>Full Art</option><option>Rainbow</option><option>Illustration Rare</option><option>Special Illustration Rare</option><option>Gold</option><option>Ultra Beast</option><option>Standard</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Basic card info</legend>
+          <div class="row">
+            <label>Pokémon name <span class="req">*</span><input name="pokeName" required placeholder="Hungry Lord Pikachu"></label>
+            <label>Hit points (HP)<input name="hp" placeholder="98247"></label>
+          </div>
+          <div class="row">
+            <label>Subname / form<input name="subname"></label>
+            <label>Suffix<input name="suffix" placeholder="VSTAR, ex…"></label>
+          </div>
+          <div class="row">
+            <label>Name symbol (before)<input name="symBefore"></label>
+            <label>Name symbol (after)<input name="symAfter"></label>
+            <label>Custom energy type<input name="customEnergy"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Pokédex stats</legend>
+          <div class="row">
+            <div><label>Units</label><div class="radios"><label><input type="radio" name="units" value="Imperial" checked> Imperial</label><label><input type="radio" name="units" value="Metric"> Metric</label></div></div>
+            <label>Number<input name="dexNo" placeholder="025"></label>
+            <label>Category<input name="category" placeholder="Mouse Pokémon"></label>
+          </div>
+          <div class="row">
+            <label>Height<input name="height"></label>
+            <label>Weight<input name="weight"></label>
+          </div>
+          <div class="row"><label>Custom / species text<textarea name="species"></textarea></label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Images &amp; artwork</legend>
+          <div class="row">
+            <label>Background colour<span class="h">Pick one or describe it below</span><input name="bgColor" type="color" value="#f6f2d0" style="padding:4px;height:46px"></label>
+            <label>Background description<input name="bgDesc" placeholder="Galaxy purple with sparkles"></label>
+          </div>
+          <div class="row">
+            <label>Artwork files<span class="h">Add the pictures you want used. You'll send the files with your request.</span><input type="file" name="art" id="fArt" accept="image/*" multiple></label>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="row"><label>Artwork notes<textarea name="artNotes" placeholder="Describe the image, list your attached files, and credit any artist."></textarea></label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. Moves / attacks (up to 3)</legend>
+          <div id="moves"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>7. Matchups</legend>
+          <div class="row">
+            <label>Weakness (type)<select name="weakType" class="tsel"></select></label>
+            <label>Modifier<input name="weakMod" placeholder="×2, +20…"></label>
+            <label>Amount<input name="weakAmt"></label>
+          </div>
+          <div class="row">
+            <label>Resistance (type)<select name="resType" class="tsel"></select></label>
+            <label>Modifier<input name="resMod" placeholder="−30"></label>
+            <label>Amount<input name="resAmt"></label>
+          </div>
+          <div class="row">
+            <label>Retreat cost (# of energy)<input name="retreat" type="number" min="0" max="5"></label>
+            <label>Retreat type<input name="retreatType" placeholder="Colorless"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>8. Card info &amp; finishing</legend>
+          <div class="row">
+            <label>Illustrator credit<input name="illus" placeholder="Illus. MEME CARDS.99"></label>
+            <label>Rarity<select name="rarity"><option value="">Choose…</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Holo</option><option>Ultra Rare</option><option>Illustration Rare</option><option>Secret Rare</option></select></label>
+          </div>
+          <div class="row">
+            <label>Set icon / symbol<input name="setIcon"></label>
+            <label>Set numerals<input name="setNo" placeholder="001/150"></label>
+          </div>
+          <div class="row"><label>Flavour text<textarea name="flavor"></textarea></label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>9. Special requests</legend>
+          <div class="row">
+            <div><label>Moves alignment</label><div class="radios"><label><input type="radio" name="align" value="Center" checked> Center</label><label><input type="radio" name="align" value="Left"> Left</label><label><input type="radio" name="align" value="Right"> Right</label></div></div>
+            <div><label>Auto shrink to fit</label><div class="radios"><label><input type="radio" name="shrink" value="Yes" checked> Yes</label><label><input type="radio" name="shrink" value="No"> No</label></div></div>
+          </div>
+          <div class="row"><label>Text styling notes<span class="h">Colour, outline or effects on name, HP, moves or flavour text</span><textarea name="styling"></textarea></label></div>
+          <div class="row"><label>Other notes, quantity, special finishing<span class="h">Foil, holo, how many copies…</span><textarea name="other"></textarea></label></div>
+          <div class="row"><label class="check"><input type="checkbox" name="showcase" value="Yes"> Yes, MEME CARDS may show my finished card in the Shopper showcase.</label></div>
+          <div class="row"><label>Name to show with your card<span class="h">A first name or handle — leave blank to stay anonymous. If you're under 18, ask a parent first.</span><input name="showName" placeholder="Curren L."></label></div>
+          <div class="row">
+            <label>Signature (type your name) <span class="req">*</span><input name="signature" required></label>
+            <label>Date<input name="sigDate" type="date"></label>
+          </div>
+        </fieldset>
+
+        <div class="errmsg" id="err" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn g" type="submit">Finish my card request</button>
+          <button class="btn ghost" type="button" id="reset" style="color:#111;border-color:#111;box-shadow:4px 4px 0 #111">Start over</button>
+        </div>
+
+        <div id="done" tabindex="-1" aria-live="polite">
+          <h3>Your request is ready!</h3>
+          <p>Copy it and send it to MEME CARDS<span id="contactLine"></span>, along with your artwork files.</p>
+          <pre id="out"></pre>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn g" type="button" id="copyReq">Copy request</button>
+          </div>
+          <div class="copied" id="copyMsg"></div>
+        </div>
+      </form>
+
+
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <img src="img/logo.png" alt="MEME CARDS">
+      <p>Custom and one-of-a-kind fan-made cards. MEME CARDS is an independent fan art shop and is not affiliated with, sponsored or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company.</p>
+    </div>
+    <a class="btn" href="#custom">Make a card</a>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Edit these to update the shop ===== */
+const CONTACT = ""; // e.g. an email address or phone number customers send requests to
+const CARDS = [
+  {id:"galaxy-pikachu", name:"Galaxy Pikachu VSTAR", type:"Lightning", img:"img/galaxy-pikachu.webp", hp:"95,000", rarity:"VSTAR", move:"Cosmic Nova — 950,000", price:null, desc:"A pikachu made of stars, riding a shooting star through a purple galaxy."},
+  {id:"charizard", name:"Charizard VSTAR", type:"Fire", img:"img/charizard.webp", hp:"950", rarity:"VSTAR", move:"Super Fire Nova — 900,000", price:null, desc:"Full-art flames with two blazing attacks, including the coin-flip Flame Beam."},
+  {id:"mewtwo", name:"Mewtwo VSTAR", type:"Psychic", img:"img/mewtwo.webp", hp:"800", rarity:"VSTAR Gold", move:"Hyper Beam — 690×", price:null, desc:"Gold-frame Mewtwo with a giant glowing name splash across the art."},
+  {id:"pikachu-ex", name:"Pikachu ex", type:"Lightning", img:"img/pikachu-ex.webp", hp:"330", rarity:"ex", move:"Futuristic Lightning Shock — 100×", price:null, desc:"Neon pink and gold, with Futuristic Lightning Shock and Tail Wipp."},
+  {id:"hungry-lord-pikachu", name:"Hungry Lord Pikachu VSTAR", type:"Lightning", img:"img/hungry-lord-pikachu.webp", hp:"98,247", rarity:"VSTAR", move:"Lord Pikachu — 9,999,999,999", price:null, desc:"A rainbow lightning storm with the biggest attack in the shop. Illus. Curren Long."},
+  {id:"breloom", name:"Breloom", type:"Grass", img:"img/breloom.webp", hp:"110", rarity:"Stage 1 Gold", move:"Head Bump — 90", price:null, desc:"Gold-frame Breloom in a misty forest, with Head Bump and Wipp."},
+  {id:"gholdengo", name:"Gholdengo VSTAR", type:"Metal", img:"img/gholdengo.webp", hp:"550", rarity:"VSTAR Gold", move:"Shooting Coins — 550", price:null, desc:"Solid-gold everything, with the Power Coin ability and Shooting Coins."},
+  {id:"mega-psyduck", name:"Mega Psyduck ex", type:"Water", img:"img/mega-psyduck.webp", hp:"330", rarity:"Mega ex", move:"Mega Water Ram — 550", price:null, desc:"A very confused Psyduck floating through a psychedelic jungle swirl."},
+  {id:"eevee", name:"Eevee VSTAR", type:"Colorless", img:"img/eevee.webp", hp:"780", rarity:"VSTAR Gold", move:"Reckless Charge — 7,000", price:null, desc:"Eevee and friends in a bright flower forest, with Reckless Charge and Tail Whip."},
+  {id:"garchomp", name:"Garchomp VSTAR", type:"Dragon", img:"img/garchomp.webp", hp:"980", rarity:"VSTAR Gold", move:"Shark Bolt Beam — 600,000×", price:null, desc:"Hot-pink Garchomp firing a giant beam. Coin flip for 5× damage."},
+  {id:"mega-rayquaza", name:"Mega Rayquaza VSTAR", type:"Dragon", img:"img/mega-rayquaza.webp", hp:"550", rarity:"VSTAR Gold", move:"Chaos Strike — 700×", price:null, desc:"Mega Rayquaza clashing with a jet over a neon city."},
+  {id:"mega-dragonite", name:"M Dragonite EX", type:"Colorless", img:"img/mega-dragonite.webp", hp:"230", rarity:"Mega EX Full Art", move:"Draco Meteor — 250", price:null, desc:"Full-art Mega Dragonite with bold Japanese name lettering. Illus. @iron_renders."},
+  {id:"marshadow", name:"Marshadow VSTAR", type:"Darkness", img:"img/marshadow.webp", hp:"500", rarity:"VSTAR", move:"Shadow Zone — 400×", price:null, desc:"Marshadow leaping out of a shadowy forest, with the Shadow Zone VSTAR Power."},
+  {id:"ditto", name:"Ditto VSTAR", type:"Psychic", img:"img/ditto.webp", hp:"650", rarity:"VSTAR", move:"Ditto Attack — 490", price:null, desc:"A pond full of Dittos pretending to be everyone else. Confuses your opponent."}
+];
+/* Finished custom cards made for shoppers (only add ones whose owners said yes) */
+const CUSTOMER_CARDS = [
+  // {name:"Card name", by:"First name or handle", type:"Fire", img:"img/customers/file.webp", note:"Optional short note"}
+];
+/* ========================================= */
+
+const TYPES = ["Grass","Fire","Water","Lightning","Psychic","Fighting","Darkness","Metal","Dragon","Fairy","Colorless"];
+const TCOL = {Grass:"#cfeacb",Fire:"#f8c9a8",Water:"#bfe0f5",Lightning:"#fbf1a6",Psychic:"#e3c8f0",Fighting:"#e9cdb2",Darkness:"#b9c1c7",Metal:"#dcdfe3",Dragon:"#e6d9a3",Fairy:"#f6cde3",Colorless:"#f1efe6"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmtPrice = p => p == null ? "" : "$" + Number(p).toFixed(2);
+
+/* gallery */
+const cats = ["All", ...new Set(CARDS.map(c => c.type))];
+let filter = "All";
+const filtersEl = $("#filters"), grid = $("#grid");
+function renderFilters(){
+  filtersEl.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c===filter}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function renderGrid(){
+  const list = CARDS.filter(c => filter === "All" || c.type === filter);
+  grid.innerHTML = list.length ? list.map(c => `
+    <article class="card px">
+      <button class="pic" data-id="${c.id}" aria-label="View ${esc(c.name)} up close"><img src="${c.img}" alt="${esc(c.name)} card" loading="lazy"></button>
+      <div class="meta"><h3>${esc(c.name)}</h3></div>
+      <div class="meta"><span class="tag">${esc(c.type)}</span>${c.price==null?'<span class="price tbd">Ask for price</span>':`<span class="price">${fmtPrice(c.price)}</span>`}</div>
+      <button class="btn" data-id="${c.id}">See details</button>
+    </article>`).join("") : '<div class="empty">No cards of that type yet.</div>';
+}
+filtersEl.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if(!b) return; filter = b.dataset.f; renderFilters(); renderGrid(); });
+
+const lb = $("#lb"); let current = null;
+grid.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if(!b) return;
+  const c = CARDS.find(x => x.id === b.dataset.id); if(!c) return;
+  current = c;
+  $("#lbImg").src = c.img; $("#lbImg").alt = c.name + " card";
+  $("#lbTitle").textContent = c.name; $("#lbDesc").textContent = c.desc;
+  $("#lbDl").innerHTML = [["Type",c.type],["HP",c.hp],["Style",c.rarity],["Big move",c.move],["Price",c.price==null?"Ask for price":fmtPrice(c.price)]].map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  $("#lbMsg").textContent = ""; $("#lbOrder").hidden = false;
+  if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+});
+$("#lbClose").addEventListener("click", () => lb.close ? lb.close() : lb.removeAttribute("open"));
+lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
+
+async function copy(text, msgEl){
+  try { await navigator.clipboard.writeText(text); msgEl.textContent = "Copied! Paste it into a message to MEME CARDS" + (CONTACT ? " at " + CONTACT : "") + "."; }
+  catch(_) { msgEl.textContent = "Couldn't copy automatically — select the text and copy it yourself."; }
+}
+$("#lbOrder").addEventListener("click", () => {
+  if(!current) return;
+  copy(`Hi MEME CARDS! I'd like to order the "${current.name}" card from your gallery. Please let me know the price and how to pay.`, $("#lbMsg"));
+});
+
+/* form setup */
+const typeOpts = '<option value="">Choose…</option>' + TYPES.map(t => `<option>${t}</option>`).join("");
+$("#fType").innerHTML = typeOpts;
+document.querySelectorAll(".tsel").forEach(s => s.innerHTML = '<option value="">None</option>' + TYPES.map(t => `<option>${t}</option>`).join(""));
+$("#moves").innerHTML = [1,2,3].map(i => `
+  <div class="move"><h4>Move ${i}</h4>
+    <div class="row"><label>Name<input name="m${i}Name"></label><label>Damage<input name="m${i}Dmg"></label></div>
+    <div class="row"><label>Energy cost<input name="m${i}Cost" placeholder="2× Fire + 1 Colorless"></label></div>
+    <div class="row"><label>Description<textarea name="m${i}Desc"></textarea></label></div>
+  </div>`).join("");
+const today = new Date(); const iso = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const form = $("#cf");
+form.orderDate.value = iso; form.sigDate.value = iso;
+if(CONTACT) $("#contactLine").textContent = " at " + CONTACT;
+
+/* artwork thumbs */
+let artUrls = [];
+$("#fArt").addEventListener("change", e => {
+  artUrls.forEach(u => URL.revokeObjectURL(u));
+  const files = [...e.target.files].slice(0, 8);
+  artUrls = files.map(f => URL.createObjectURL(f));
+  $("#thumbs").innerHTML = artUrls.map(u => `<img src="${u}" alt="Selected artwork">`).join("");
+});
+
+
+/* draft remembered in this browser */
+const KEY = "memecards-draft";
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || "null");
+  if(d) for(const [k,v] of Object.entries(d)){
+    const el = form.elements[k]; if(!el) continue;
+    if(el instanceof RadioNodeList) [...el].forEach(r => r.checked = r.value === v); else if(el.type === "checkbox") el.checked = true; else if(el.type !== "file") el.value = v;
+  }
+} catch(_){}
+form.addEventListener("input", () => {
+  try { const o = {}; for(const [k,v] of new FormData(form)) if(typeof v === "string") o[k] = v; localStorage.setItem(KEY, JSON.stringify(o)); } catch(_){}
+});
+
+/* submit */
+const L = (label, v) => v ? `${label}: ${v}\n` : "";
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = form, bad = [];
+  form.querySelectorAll(".err").forEach(x => x.classList.remove("err"));
+  ["fullName","email","pokeName","signature"].forEach(n => {
+    const el = f[n]; const ok = el.value.trim() && (n !== "email" || /.+@.+\..+/.test(el.value));
+    if(!ok){ bad.push(el); el.closest("label").classList.add("err"); }
+  });
+  if(bad.length){ $("#err").textContent = "Please fill in the highlighted fields."; bad[0].focus(); return; }
+  $("#err").textContent = "";
+  const files = [...$("#fArt").files].map(x => x.name).join(", ");
+  let t = "MEME CARDS — CUSTOM CARD REQUEST\n\n1. CONTACT\n" + L("Name",f.fullName.value) + L("Email",f.email.value) + L("Phone",f.phone.value) + L("Order date",f.orderDate.value) + L("Social",f.social.value);
+  t += "\n2. TEMPLATE / STYLE\n" + L("Era",f.era.value) + L("Supertype",f.supertype.value) + L("Type",f.type.value) + L("Subtype",f.subtype.value) + L("Variation",f.variation.value);
+  t += "\n3. BASIC INFO\n" + L("Pokémon name",f.pokeName.value) + L("HP",f.hp.value) + L("Subname / form",f.subname.value) + L("Suffix",f.suffix.value) + L("Symbol before",f.symBefore.value) + L("Symbol after",f.symAfter.value) + L("Custom energy",f.customEnergy.value);
+  t += "\n4. POKÉDEX STATS\n" + L("Units",f.units.value) + L("Number",f.dexNo.value) + L("Category",f.category.value) + L("Height",f.height.value) + L("Weight",f.weight.value) + L("Species text",f.species.value);
+  t += "\n5. IMAGES & ARTWORK\n" + L("Background colour",f.bgColor.value) + L("Background description",f.bgDesc.value) + L("Artwork files",files) + L("Artwork notes",f.artNotes.value);
+  t += "\n6. MOVES\n";
+  [1,2,3].forEach(i => { const n=f["m"+i+"Name"].value,d=f["m"+i+"Dmg"].value,c=f["m"+i+"Cost"].value,ds=f["m"+i+"Desc"].value; if(n||d||c||ds) t += `Move ${i}: ${n||"(no name)"}${d?" — "+d:""}\n` + L("  Energy cost",c) + L("  Description",ds); });
+  t += "\n7. MATCHUPS\n" + L("Weakness",[f.weakType.value,f.weakMod.value,f.weakAmt.value].filter(Boolean).join(" ")) + L("Resistance",[f.resType.value,f.resMod.value,f.resAmt.value].filter(Boolean).join(" ")) + L("Retreat",[f.retreat.value,f.retreatType.value].filter(Boolean).join(" "));
+  t += "\n8. CARD INFO\n" + L("Illustrator",f.illus.value) + L("Rarity",f.rarity.value) + L("Set icon",f.setIcon.value) + L("Set numerals",f.setNo.value) + L("Flavour text",f.flavor.value);
+  t += "\n9. SPECIAL REQUESTS\n" + L("Moves alignment",f.align.value) + L("Auto shrink to fit",f.shrink.value) + L("Text styling",f.styling.value) + L("Other notes",f.other.value) + "Show in Shopper showcase: " + (f.showcase.checked ? "Yes" + (f.showName.value ? " (as " + f.showName.value + ")" : " (anonymous)") : "No") + "\n";
+  t += "\nSigned: " + f.signature.value + (f.sigDate.value ? "  Date: " + f.sigDate.value : "");
+  $("#out").textContent = t;
+  $("#done").classList.add("on"); $("#done").focus(); $("#copyMsg").textContent = "";
+});
+$("#copyReq").addEventListener("click", () => copy($("#out").textContent, $("#copyMsg")));
+$("#reset").addEventListener("click", () => {
+  form.reset(); form.orderDate.value = iso; form.sigDate.value = iso;
+  artUrls.forEach(u => URL.revokeObjectURL(u)); artUrls = []; $("#thumbs").innerHTML = "";
+  $("#done").classList.remove("on"); $("#err").textContent = "";
+  try { localStorage.removeItem(KEY); } catch(_){}
+});
+
+function renderShowcase(){
+  const el = $("#sgrid");
+  el.innerHTML = CUSTOMER_CARDS.length ? CUSTOMER_CARDS.map((c,i) => `
+    <article class="card px">
+      <button class="pic" data-s="${i}" aria-label="View ${esc(c.name)} up close"><img src="${esc(c.img)}" alt="${esc(c.name)} custom card" loading="lazy"></button>
+      <h3>${esc(c.name)}</h3>
+      <div class="meta"><span class="by">${c.by ? "Made for " + esc(c.by) : "Made for a MEME CARDS shopper"}</span>${c.type ? `<span class="tag">${esc(c.type)}</span>` : ""}</div>
+    </article>`).join("") : `<div class="sempty"><div class="slot">?</div><div><h3>Your card goes here</h3><p>Shopper cards show up here once they're finished. Tick the showcase box on the order form if you'd like yours included.</p></div></div>`;
+}
+$("#sgrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if(!b) return;
+  const c = CUSTOMER_CARDS[+b.dataset.s]; if(!c) return;
+  current = null;
+  $("#lbImg").src = c.img; $("#lbImg").alt = c.name + " custom card";
+  $("#lbTitle").textContent = c.name; $("#lbDesc").textContent = c.note || "A custom card made by MEME CARDS.";
+  $("#lbDl").innerHTML = [["Made for",c.by||"A MEME CARDS shopper"],["Type",c.type||"—"]].map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  $("#lbOrder").hidden = true; $("#lbMsg").textContent = "";
+  lb.showModal ? lb.showModal() : lb.setAttribute("open","");
+});
+renderFilters(); renderGrid(); renderShowcase();
+}
+</script>
+</body>
+</html>
